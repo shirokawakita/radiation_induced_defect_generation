@@ -366,7 +366,7 @@ SR-NIEL Web計算機の Si 結果 PDF（proton / electron）から抽出した N
 - Si パラメータ: $\rho=2.329 \mathrm{g cm^{-3}}$, $E_d=20.5 \mathrm{eV}$, $\kappa=0.8$
 - 参考実装・可視化: [shirokawakita/sr_niel_analysis](https://github.com/shirokawakita/sr_niel_analysis)
 
-> 注意: [sr_niel_analysis](https://github.com/shirokawakita/sr_niel_analysis) の既定例は $E_d=25 \mathrm{eV}$、$\rho=2.33 \mathrm{g cm^{-3}}$ です。本資料は平均しきい値 $E_d=20.5 \mathrm{eV}$ を使うため、数値は一致しません。また同リポジトリの「欠陥生成率 (cm$^{-1}$)」は $n_{\mathrm{NRT}}/\Phi$ であり、本資料のフラックス基準 $G_{\mathrm{NRT}}$ (cm$^{-3}$ s$^{-1}$) とは単位が異なります。
+> 注意: [sr_niel_analysis](https://github.com/shirokawakita/sr_niel_analysis) の既定例は $E_d=25 \mathrm{eV}$、$\rho=2.33 \mathrm{g cm^{-3}}$ です。本リポジトリは平均しきい値 $E_d=20.5 \mathrm{eV}$ を使うため、数値は一致しません。また同リポジトリの「欠陥生成率 ($\mathrm{cm^{-1}}$)」は $n_{\mathrm{NRT}}/\Phi$ であり、本資料のフラックス基準 $G_{\mathrm{NRT}}$ ($\mathrm{cm^{-3} s^{-1}}$) とは単位が異なります。
 
 ![SR-NIEL Si](docs/images/fig05_sr_niel_si.png)
 
@@ -378,16 +378,18 @@ SR-NIEL Web計算機の Si 結果 PDF（proton / electron）から抽出した N
 
 ### 代表点の数値（手計算確認用）
 
-条件: $\Phi=1\times 10^{14} \mathrm{cm^{-2}}$、$\dot{\Phi}=1\times 10^{10} \mathrm{cm^{-2} s^{-1}}$、$E_d=20.5 \mathrm{eV}$、$\kappa=0.8$。
+条件: $\Phi = 1 \times 10^{14}\ \mathrm{cm^{-2}}$、
+$\dot{\Phi} = 1 \times 10^{10}\ \mathrm{cm^{-2} s^{-1}}$、
+$E_d = 20.5\ \mathrm{eV}$、$\kappa = 0.8$。
 
-| 粒子 | $E$ (MeV) | NIEL (MeV cm$^2$ g$^{-1}$) | $n_{\mathrm{NRT}}$ (cm$^{-3}$) | $G_{\mathrm{NRT}}$ (cm$^{-3}$ s$^{-1}$) | NRT-dpa |
-|------|-----------|------------------------------|--------------------------------|------------------------------------------|---------|
-| proton | 1 | $6.344\times 10^{-2}$ | $2.88\times 10^{17}$ | $2.88\times 10^{13}$ | $5.77\times 10^{-6}$ |
-| proton | 10 | $9.404\times 10^{-3}$ | $4.27\times 10^{16}$ | $4.27\times 10^{12}$ | $8.56\times 10^{-7}$ |
-| proton | 100 | $2.976\times 10^{-3}$ | $1.35\times 10^{16}$ | $1.35\times 10^{12}$ | $2.71\times 10^{-7}$ |
-| electron | 1 | $2.798\times 10^{-5}$ | $1.27\times 10^{14}$ | $1.27\times 10^{10}$ | $2.55\times 10^{-9}$ |
-| electron | 10 | $9.058\times 10^{-5}$ | $4.12\times 10^{14}$ | $4.12\times 10^{10}$ | $8.24\times 10^{-9}$ |
-| electron | 100 | $1.322\times 10^{-4}$ | $6.01\times 10^{14}$ | $6.01\times 10^{10}$ | $1.20\times 10^{-8}$ |
+| 粒子 | $E$ (MeV) | NIEL ($\mathrm{MeV cm^{2} g^{-1}}$) | $n_{\mathrm{NRT}}$ ($\mathrm{cm^{-3}}$) | $G_{\mathrm{NRT}}$ ($\mathrm{cm^{-3} s^{-1}}$) | NRT-dpa |
+|------|-----------|--------------------------------------|------------------------------------------|--------------------------------------------------|---------|
+| proton | 1 | $6.344 \times 10^{-2}$ | $2.88 \times 10^{17}$ | $2.88 \times 10^{13}$ | $5.77 \times 10^{-6}$ |
+| proton | 10 | $9.404 \times 10^{-3}$ | $4.27 \times 10^{16}$ | $4.27 \times 10^{12}$ | $8.56 \times 10^{-7}$ |
+| proton | 100 | $2.976 \times 10^{-3}$ | $1.35 \times 10^{16}$ | $1.35 \times 10^{12}$ | $2.71 \times 10^{-7}$ |
+| electron | 1 | $2.798 \times 10^{-5}$ | $1.27 \times 10^{14}$ | $1.27 \times 10^{10}$ | $2.55 \times 10^{-9}$ |
+| electron | 10 | $9.058 \times 10^{-5}$ | $4.12 \times 10^{14}$ | $4.12 \times 10^{10}$ | $8.24 \times 10^{-9}$ |
+| electron | 100 | $1.322 \times 10^{-4}$ | $6.01 \times 10^{14}$ | $6.01 \times 10^{10}$ | $1.20 \times 10^{-8}$ |
 
 1 MeV 陽子の検算:
 
