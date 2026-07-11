@@ -23,7 +23,7 @@
 | 入力 | NIEL、フルエンス $\Phi$（またはスペクトル）、材料密度 $\rho$、$E_d$ |
 | 出力 | NRT等価一次変位密度 $n_{\mathrm{NRT}}$ ($\mathrm{cm^{-3}}$)、総変位数、NRT-dpa、一次変位生成率 $G_{\mathrm{NRT}}$ |
 | モデル | 標準 NRT（$\kappa = 0.8$）。arc-dpa は概念のみ紹介 |
-| 単位規約 | NIEL: $\mathrm{MeV\,cm^{2}\,g^{-1}}$、$\Phi$: $\mathrm{cm^{-2}}$、$E_d$: eV |
+| 単位規約 | NIEL: $\mathrm{MeV cm^{2} g^{-1}}$、$\Phi$: $\mathrm{cm^{-2}}$、$E_d$: eV |
 
 **重要な前提**
 
@@ -33,7 +33,7 @@
 
 ### 客観評価（2026年7月更新）
 
-現行整理の中心である $\mathrm{DDD}=\Phi\,\mathrm{NIEL}$ と、損傷エネルギーからNRT変位数へ換算する考え方は、NRL/NASAのDDD法、IAEAのNRT-dpa資料、GriffinのSi damage response解説と整合します。一方、初版には次の修正が必要でした。
+現行整理の中心である $\mathrm{DDD}=\Phi \mathrm{NIEL}$ と、損傷エネルギーからNRT変位数へ換算する考え方は、NRL/NASAのDDD法、IAEAのNRT-dpa資料、GriffinのSi damage response解説と整合します。一方、初版には次の修正が必要でした。
 
 1. **NRT区分関数の線形域開始点**  
    初版の $2E_d$ では $\nu$ が1から0.8へ不連続になります。標準modified Kinchin–Pease/NRTは
@@ -111,23 +111,23 @@ flowchart LR
 
 | 記号 | 意味 | 典型単位 |
 |------|------|----------|
-| NIEL | Non-Ionizing Energy Loss（核沈着・損傷エネルギー寄与） | $\mathrm{MeV\,cm^{2}\,g^{-1}}$ |
-| DDD | Displacement Damage Dose（= $\Phi \times$ NIEL） | $\mathrm{MeV\,g^{-1}}$ |
+| NIEL | Non-Ionizing Energy Loss（核沈着・損傷エネルギー寄与） | $\mathrm{MeV cm^{2} g^{-1}}$ |
+| DDD | Displacement Damage Dose（= $\Phi \times$ NIEL） | $\mathrm{MeV g^{-1}}$ |
 | $T_d$, $T_{\mathrm{dam}}$ | PKA の損傷エネルギー（電子阻止を除いた格子寄与） | eV |
 | $E_d$ | しきいはじき出しエネルギー（平均） | eV |
 | $\nu_{\mathrm{NRT}}$ | 1 PKA あたりの NRT 予測変位数 | 無次元 |
 | $n_{\mathrm{NRT}}$ | NRT等価一次変位密度（累積source term） | $\mathrm{cm^{-3}}$ |
-| $G_{\mathrm{NRT}}$ | NRT一次変位生成率（除去過程を含まない） | $\mathrm{cm^{-3}\,s^{-1}}$ |
+| $G_{\mathrm{NRT}}$ | NRT一次変位生成率（除去過程を含まない） | $\mathrm{cm^{-3} s^{-1}}$ |
 | dpa | displacements per atom | 無次元 |
 | $\kappa$ | NRT原子散乱補正（標準値 0.8） | 無次元 |
 
 IAEA INDC(NDS)-0624 では、文脈によって **NIELを核沈着の損傷エネルギー $F_{D,n}$** と対応づけています（Nordlund 節）。ただしNIELは「核反応で失われた全エネルギー」と同義ではなく、通常は反跳エネルギーのうち電子励起・電離へ流れる分をLindhard型分配で除いた、原子運動への寄与です。Sensors 論文のEq. 2は、記号の意味を明確化すると
 
 
-$$
+```math
 \mathrm{NIEL}(T)=\frac{E_{\mathrm{nonion}}}{\rho x}
 =\frac{TQ(T)}{\rho x}
-$$
+```
 
 
 と読めます。ここで $E_{\mathrm{nonion}}$ は標的厚さ $x$ 内に沈着した非電離エネルギーであり、本資料のしきい値 $E_d$ とは別物です（原論文は両者に似た記号を使っており紛らわしいため、本資料では分離しました）。同式の別表現は変位損傷断面積 $\sigma_d$ を含むため、別途NRT変位断面積として与えられた量へ再び $\kappa/(2E_d)$ を掛けてはいけません。**使用するNIELが損傷エネルギー型か、変位断面積から構成された量かをデータ提供元で確認すること**が必須です。
@@ -141,15 +141,15 @@ $$
 標準 NRT（Kinchin–Pease → Norgett–Robinson–Torrens）:
 
 
-$$
+```math
 \nu_{\mathrm{NRT}}(T_d)=
 \begin{cases}
 0 & T_d < E_d \\
 1 & E_d \le T_d < \dfrac{2E_d}{\kappa} \\
-\dfrac{\kappa\,T_d}{2E_d} & T_d \ge \dfrac{2E_d}{\kappa}
+\dfrac{\kappa T_d}{2E_d} & T_d \ge \dfrac{2E_d}{\kappa}
 \end{cases},
 \qquad \kappa=0.8
-$$
+```
 
 
 ![NRT区分関数](docs/images/fig01_nrt_piecewise.png)
@@ -167,42 +167,42 @@ $$
 高エネルギー側の線形領域に対応し、質量あたり損傷エネルギー DDD からNRT等価一次変位密度を求める:
 
 
-$$
+```math
 \mathrm{DDD}=\Phi\cdot\mathrm{NIEL}
-$$
+```
 
 
-$$
-n_{\mathrm{NRT}}=\frac{\mathrm{DDD}\,\rho\,\kappa}{2E_d^{\mathrm{(MeV)}}},\qquad
+```math
+n_{\mathrm{NRT}}=\frac{\mathrm{DDD} \rho \kappa}{2E_d^{\mathrm{(MeV)}}},\qquad
 E_d^{\mathrm{(MeV)}}=E_d^{\mathrm{(eV)}}\times 10^{-6},\qquad
 \kappa=0.8
-$$
+```
 
 
 単色照射ではまとめて
 
 
-$$
-n_{\mathrm{NRT}}=\Phi\cdot\mathrm{NIEL}\cdot\frac{\rho\,\kappa}{2E_d^{\mathrm{(MeV)}}}
-$$
+```math
+n_{\mathrm{NRT}}=\Phi\cdot\mathrm{NIEL}\cdot\frac{\rho \kappa}{2E_d^{\mathrm{(MeV)}}}
+```
 
 
 スペクトル照射では
 
 
-$$
-n_{\mathrm{NRT}}=\left(\int \mathrm{NIEL}(E)\,\frac{d\Phi}{dE}\,dE\right)\frac{\rho\,\kappa}{2E_d^{\mathrm{(MeV)}}}
-$$
+```math
+n_{\mathrm{NRT}}=\left(\int \mathrm{NIEL}(E)\frac{d\Phi}{dE}dE\right)\frac{\rho \kappa}{2E_d^{\mathrm{(MeV)}}}
+```
 
 
 さらに
 
 
-$$
-N_{\mathrm{NRT}}=n_{\mathrm{NRT}}\,V,\qquad
+```math
+N_{\mathrm{NRT}}=n_{\mathrm{NRT}} V,\qquad
 \mathrm{NRT\text{-}dpa}=\frac{n_{\mathrm{NRT}}}{N_{\mathrm{atoms}}},\qquad
-N_{\mathrm{atoms}}=\frac{\rho\,N_A}{M}
-$$
+N_{\mathrm{atoms}}=\frac{\rho N_A}{M}
+```
 
 
 Sensors 論文（Eq. 6）の $2.5E_d$ と $0.4E_D/E_d$ は、
@@ -210,43 +210,43 @@ $2E_d/\kappa$ と $\kappa E_D/(2E_d)$（$\kappa=0.8$）に対応します。し�
 
 ### 3. 放射線照射欠陥の生成率
 
-フルエンス $\Phi$ ($\mathrm{cm^{-2}}$) は時間積分量、フラックス $\dot{\Phi}$ ($\mathrm{cm^{-2}\,s^{-1}}$) は時間あたりの量です。単色場では
+フルエンス $\Phi$ ($\mathrm{cm^{-2}}$) は時間積分量、フラックス $\dot{\Phi}$ ($\mathrm{cm^{-2} s^{-1}}$) は時間あたりの量です。単色場では
 
 
-$$
-\dot{\mathrm{DDD}}=\dot{\Phi}\,\mathrm{NIEL}
-\quad [\mathrm{MeV\,g^{-1}\,s^{-1}}]
-$$
+```math
+\dot{\mathrm{DDD}}=\dot{\Phi} \mathrm{NIEL}
+\quad [\mathrm{MeV g^{-1} s^{-1}}]
+```
 
 
-$$
+```math
 G_{\mathrm{NRT}}=
-\frac{\dot{\mathrm{DDD}}\,\rho\,\kappa}{2E_d^{\mathrm{(MeV)}}}
-=\dot{\Phi}\,\mathrm{NIEL}\,
-\frac{\rho\,\kappa}{2E_d^{\mathrm{(MeV)}}}
-\quad [\mathrm{cm^{-3}\,s^{-1}}]
-$$
+\frac{\dot{\mathrm{DDD}}\rho \kappa}{2E_d^{\mathrm{(MeV)}}}
+=\dot{\Phi} \mathrm{NIEL}
+\frac{\rho \kappa}{2E_d^{\mathrm{(MeV)}}}
+\quad [\mathrm{cm^{-3} s^{-1}}]
+```
 
 
 エネルギースペクトルを持つ場では
 
 
-$$
+```math
 G_{\mathrm{NRT}}=
-\left(\int \mathrm{NIEL}(E)\,
-\frac{d\dot{\Phi}}{dE}\,dE\right)
-\frac{\rho\,\kappa}{2E_d^{\mathrm{(MeV)}}}.
-$$
+\left(\int \mathrm{NIEL}(E)
+\frac{d\dot{\Phi}}{dE}dE\right)
+\frac{\rho \kappa}{2E_d^{\mathrm{(MeV)}}}.
+```
 
 
 対応するNRT-dpa率は
 
 
-$$
+```math
 \dot{d}_{\mathrm{NRT}}=
 \frac{G_{\mathrm{NRT}}}{N_{\mathrm{atoms}}}
 \quad [\mathrm{s^{-1}}]
-$$
+```
 
 
 です。
@@ -255,9 +255,9 @@ $$
 $n_{\mathrm{NRT}}(t)=G_{\mathrm{NRT}}t$ です。しかし観測される欠陥濃度 $C$ は一般に
 
 
-$$
+```math
 \frac{dC}{dt}=G_{\mathrm{NRT}}-R(C,T,\ldots)
-$$
+```
 
 
 であり、$R$ はカスケード内再結合、欠陥間再結合、クラスター化、表面・シンクへの消失、熱・光アニーリング等を表します。したがって $G_{\mathrm{NRT}}$ は**一次損傷のsource term**であり、正味の欠陥濃度増加率ではありません。
@@ -269,11 +269,11 @@ $$
 PKA損傷エネルギー別の事象生成率 $dR_{\mathrm{PKA}}/dT_d$ が得られる場合は、次を用います。
 
 
-$$
+```math
 G_{\mathrm{NRT}}=
-\int \nu_{\mathrm{NRT}}(T_d)\,
-\frac{dR_{\mathrm{PKA}}}{dT_d}\,dT_d
-$$
+\int \nu_{\mathrm{NRT}}(T_d)
+\frac{dR_{\mathrm{PKA}}}{dT_d}dT_d
+```
 
 
 ここで $T_d$ は生のPKA運動エネルギーではなく、Lindhard–Robinson分配後の**損傷エネルギー**です。この積分により、しきい値近傍のゼロ領域と plateau を反映できます。しきい値近傍の電子・γ線反跳や低エネルギーPKAが支配的な場では、単一の平均 $E_d$ 自体も近似となるため、方位別しきい値やより詳細なモデルが必要です。
@@ -284,7 +284,7 @@ $$
 
 比較計算に用いる材料パラメータは次のとおりです（NRT平均しきい値を採用）。
 
-| 材料 | $\rho$ ($\mathrm{g\,cm^{-3}}$) | $M$ ($\mathrm{g\,mol^{-1}}$) | $E_d$ (eV) | 出典・注記 |
+| 材料 | $\rho$ ($\mathrm{g cm^{-3}}$) | $M$ ($\mathrm{g mol^{-1}}$) | $E_d$ (eV) | 出典・注記 |
 |------|--------------------------|------------------------|--------------|------------|
 | Al | 2.70 | 26.9815 | **27** | NRT平均TDE。2024 mARCの最小TDEは16 eV |
 | Fe | 7.87 | 55.845 | **40** | NRT平均TDE。最小TDEは2024年17 eV、2025年20 eV |
@@ -306,33 +306,33 @@ $$
 
 条件:
 
-- NIEL = $0.01\,\mathrm{MeV\,cm^{2}\,g^{-1}}$
-- $\Phi = 1\times 10^{14}\,\mathrm{cm^{-2}}$
-- $\rho = 2.329\,\mathrm{g\,cm^{-3}}$
+- NIEL = $0.01 \mathrm{MeV cm^{2} g^{-1}}$
+- $\Phi = 1\times 10^{14} \mathrm{cm^{-2}}$
+- $\rho = 2.329 \mathrm{g cm^{-3}}$
 - $E_d = 20.5$ eV = $2.05\times 10^{-5}$ MeV
 - $\kappa = 0.8$
 
 
-$$
+```math
 n
 =\frac{(1\times 10^{14})(0.01)(2.329)(0.8)}{2\times 2.05\times 10^{-5}}
 \approx 4.54\times 10^{16}\ \mathrm{cm^{-3}}
-$$
+```
 
 
-体積 $V=0.1\,\mathrm{cm^{3}}$ なら総欠陥数 $N=nV\approx 4.54\times 10^{15}$。
+体積 $V=0.1 \mathrm{cm^{3}}$ なら総欠陥数 $N=nV\approx 4.54\times 10^{15}$。
 
-原子数密度 $N_{\mathrm{atoms}}=\rho N_A/M \approx 5.00\times 10^{22}\,\mathrm{cm^{-3}}$ より
+原子数密度 $N_{\mathrm{atoms}}=\rho N_A/M \approx 5.00\times 10^{22} \mathrm{cm^{-3}}$ より
 
 
-$$
+```math
 \mathrm{dpa}=n/N_{\mathrm{atoms}}\approx 9.1\times 10^{-7}
-$$
+```
 
 
 ### 例2: 同一 DDD での材料比較
 
-DDD = $1\times 10^{12}\,\mathrm{MeV\,g^{-1}}$（例: NIEL=0.01、$\Phi=1\times 10^{14}$）のとき、$n_{\mathrm{NRT}}=\mathrm{DDD}\,\rho\,\kappa/(2E_d)$ は概ね次の順になります（$E_d$ と $\rho$ の組み合わせによる）:
+DDD = $1\times 10^{12} \mathrm{MeV g^{-1}}$（例: NIEL=0.01、$\Phi=1\times 10^{14}$）のとき、$n_{\mathrm{NRT}}=\mathrm{DDD} \rho \kappa/(2E_d)$ は概ね次の順になります（$E_d$ と $\rho$ の組み合わせによる）:
 
 | 材料 | $n$ の相対傾向 |
 |------|------------------|
@@ -342,7 +342,7 @@ DDD = $1\times 10^{12}\,\mathrm{MeV\,g^{-1}}$（例: NIEL=0.01、$\Phi=1\times 1
 | W | $\rho$ 最大・$E_d=90$ → 中 |
 | Si | $\rho$ 小・$E_d=20.5$ → 中 |
 
-正確な値は $n_{\mathrm{NRT}}=\mathrm{DDD}\,\rho\,\kappa/(2E_d)$ で計算できます。
+正確な値は $n_{\mathrm{NRT}}=\mathrm{DDD} \rho \kappa/(2E_d)$ で計算できます。
 
 ### 例3: Si の感度
 
@@ -358,13 +358,69 @@ Si の $E_d$ は文献・規格で幅があるため、比較研究では採用�
 
 ---
 
+## 例4: SR-NIEL（Si）による具体計算
+
+SR-NIEL Web計算機の Si 結果 PDF（proton / electron）から抽出した NIEL 表を用い、本リポジトリの NRT 換算で欠陥導入量を計算します。
+
+- NIEL データ: SR-NIEL Web計算機の Si（proton / electron）結果
+- Si パラメータ: $\rho=2.329 \mathrm{g cm^{-3}}$, $E_d=20.5 \mathrm{eV}$, $\kappa=0.8$
+- 参考実装・可視化: [shirokawakita/sr_niel_analysis](https://github.com/shirokawakita/sr_niel_analysis)
+
+> 注意: [sr_niel_analysis](https://github.com/shirokawakita/sr_niel_analysis) の既定例は $E_d=25 \mathrm{eV}$、$\rho=2.33 \mathrm{g cm^{-3}}$ です。本資料は平均しきい値 $E_d=20.5 \mathrm{eV}$ を使うため、数値は一致しません。また同リポジトリの「欠陥生成率 (cm$^{-1}$)」は $n_{\mathrm{NRT}}/\Phi$ であり、本資料のフラックス基準 $G_{\mathrm{NRT}}$ (cm$^{-3}$ s$^{-1}$) とは単位が異なります。
+
+![SR-NIEL Si](docs/images/fig05_sr_niel_si.png)
+
+**図の読み方**: 同じエネルギーでも proton の NIEL は electron より桁違いに大きい。電子はしきい値近傍から緩やかに立ち上がり、高エネルギー側でほぼ平坦に近づく。
+
+![SR-NIEL NRT](docs/images/fig06_sr_niel_si_nrt.png)
+
+左: $\Phi=10^{14} \mathrm{cm^{-2}}$ での $n_{\mathrm{NRT}}$。右: $\dot{\Phi}=10^{10} \mathrm{cm^{-2} s^{-1}}$ での $G_{\mathrm{NRT}}$。いずれも NIEL に比例するため、曲線形状は NIEL と同じです。
+
+### 代表点の数値（手計算確認用）
+
+条件: $\Phi=1\times 10^{14} \mathrm{cm^{-2}}$、$\dot{\Phi}=1\times 10^{10} \mathrm{cm^{-2} s^{-1}}$、$E_d=20.5 \mathrm{eV}$、$\kappa=0.8$。
+
+| 粒子 | $E$ (MeV) | NIEL (MeV cm$^2$ g$^{-1}$) | $n_{\mathrm{NRT}}$ (cm$^{-3}$) | $G_{\mathrm{NRT}}$ (cm$^{-3}$ s$^{-1}$) | NRT-dpa |
+|------|-----------|------------------------------|--------------------------------|------------------------------------------|---------|
+| proton | 1 | $6.344\times 10^{-2}$ | $2.88\times 10^{17}$ | $2.88\times 10^{13}$ | $5.77\times 10^{-6}$ |
+| proton | 10 | $9.404\times 10^{-3}$ | $4.27\times 10^{16}$ | $4.27\times 10^{12}$ | $8.56\times 10^{-7}$ |
+| proton | 100 | $2.976\times 10^{-3}$ | $1.35\times 10^{16}$ | $1.35\times 10^{12}$ | $2.71\times 10^{-7}$ |
+| electron | 1 | $2.798\times 10^{-5}$ | $1.27\times 10^{14}$ | $1.27\times 10^{10}$ | $2.55\times 10^{-9}$ |
+| electron | 10 | $9.058\times 10^{-5}$ | $4.12\times 10^{14}$ | $4.12\times 10^{10}$ | $8.24\times 10^{-9}$ |
+| electron | 100 | $1.322\times 10^{-4}$ | $6.01\times 10^{14}$ | $6.01\times 10^{10}$ | $1.20\times 10^{-8}$ |
+
+1 MeV 陽子の検算:
+
+```math
+n_{\mathrm{NRT}}
+=\Phi\cdot\mathrm{NIEL}\cdot\frac{\rho\kappa}{2E_d^{\mathrm{(MeV)}}}
+=(1\times 10^{14})(6.3442\times 10^{-2})
+\frac{(2.329)(0.8)}{2\times 2.05\times 10^{-5}}
+\approx 2.88\times 10^{17}\ \mathrm{cm^{-3}}
+```
+
+同じ条件でのフルエンス正規化量（sr_niel_analysis と同型）は
+
+```math
+\frac{n_{\mathrm{NRT}}}{\Phi}
+\approx 2.88\times 10^{3}\ \mathrm{cm^{-1}}.
+```
+
+1 MeV 電子では NIEL が約 $2.8\times 10^{-5}$ のため、$n_{\mathrm{NRT}}$ は陽子の約 $1/2300$ です。同じフルエンスでも粒子種・エネルギーで欠陥導入量が大きく変わることを示します。
+
+![SR-NIEL examples](docs/images/fig07_sr_niel_si_examples.png)
+
+詳細なエネルギー依存は、開発用リポジトリ側の計算スクリプトで再生成できます。
+
+---
+
 ## 適用条件と注意事項
 
 1. **NRT ≠ 生存欠陥数**  
    MD では高エネルギーカスケードで安定欠陥が NRT 予測の **約 30%** 程度になる例が報告されています（INDC-0624 Stoller; Pechenkin では有効 dpa ≈ NRT-dpa の 1/3）。
 
 2. **arc-dpa**  
-   Nordlund らは効率関数 $\xi(E)$ で $N=\xi\,N_{\mathrm{NRT}}$ とする arc-dpa を提案しています。金属の核衝突領域向けで、半導体・イオン結晶にはそのまま適用できません。また、Feでは高エネルギーで効率が約0.3へ飽和する近似が有効ですが、WではMDで調べられた範囲内に同じ飽和が現れず、fer-arc-dpaとの差が残ります（Gutiérrez-Camacho et al. 2025）。本公開資料の数値例・図は標準 NRT のみを対象とします（混同防止）。
+   Nordlund らは効率関数 $\xi(E)$ で $N=\xi N_{\mathrm{NRT}}$ とする arc-dpa を提案しています。金属の核衝突領域向けで、半導体・イオン結晶にはそのまま適用できません。また、Feでは高エネルギーで効率が約0.3へ飽和する近似が有効ですが、WではMDで調べられた範囲内に同じ飽和が現れず、fer-arc-dpaとの差が残ります（Gutiérrez-Camacho et al. 2025）。本公開資料の数値例・図は標準 NRT のみを対象とします（混同防止）。
 
 3. **化合物・セラミックス**  
    単純な単一 $E_d$ の NRT-dpa は不適切な場合があります（INDC-0624 Crocombette 等）。
@@ -396,7 +452,10 @@ Si の $E_d$ は文献・規格で幅があるため、比較研究では採用�
         ├── fig01_nrt_piecewise.png
         ├── fig02_material_comparison.png
         ├── fig03_si_sensitivity.png
-        └── fig04_calculation_flow.png
+        ├── fig04_calculation_flow.png
+        ├── fig05_sr_niel_si.png
+        ├── fig06_sr_niel_si_nrt.png
+        └── fig07_sr_niel_si_examples.png
 ```
 
 | 図 | 内容 |
@@ -405,6 +464,9 @@ Si の $E_d$ は文献・規格で幅があるため、比較研究では採用�
 | `fig02_material_comparison.png` | Al/Fe/Cu/W/Si の DDD–$n$ 比較 |
 | `fig03_si_sensitivity.png` | Si の NIEL / $\Phi$ / $E_d$ 感度 |
 | `fig04_calculation_flow.png` | 計算フロー |
+| `fig05_sr_niel_si.png` | SR-NIEL Si（proton / electron） |
+| `fig06_sr_niel_si_nrt.png` | SR-NIEL からの $n_{\mathrm{NRT}}$ / $G_{\mathrm{NRT}}$ |
+| `fig07_sr_niel_si_examples.png` | 代表エネルギーでの数値例 |
 
 ---
 
@@ -427,15 +489,17 @@ Si の $E_d$ は文献・規格で幅があるため、比較研究では採用�
 11. [Nordlund, K. et al., “Improving atomic displacement and replacement calculations with physically realistic damage models,” *Nature Communications* **9** (2018), 1084](https://doi.org/10.1038/s41467-018-03415-5) — $2E_d/0.8$ を含むNRT区分式とarc-dpa  
 12. [Chen, S. & Chen, S., “Systematic study of displacement threshold and the near-threshold primary radiation damage model,” *Nuclear Materials and Energy* **41** (2024), 101800](https://doi.org/10.1016/j.nme.2024.101800)（26材料のmARC-DPA検証、$E_{d,\min}$）  
 13. [Gutiérrez-Camacho, A.-C., Caturla, M. J. & Sand, A. E., “Towards a standardised methodology of radiation damage defect distributions for microstructure evolution models,” *Scientific Reports* **15** (2025), 20596](https://doi.org/10.1038/s41598-025-05661-2)（SRIM+BCA、CascadesDB、fer-arc-dpa）  
+14. [SR-NIEL](http://www.sr-niel.org/) — Screened Relativistic NIEL Web calculator（本資料の Si NIEL 表の取得元）  
+15. [shirokawakita/sr_niel_analysis](https://github.com/shirokawakita/sr_niel_analysis) — SR-NIEL PDF 抽出・可視化・欠陥換算の参考実装  
 
 ---
 
 ## まとめ
 
 1. **NIEL × フルエンス** で損傷エネルギー線量（DDD）を得る  
-2. **$n_{\mathrm{NRT}} = \mathrm{DDD}\,\rho\,\kappa/(2E_d)$**（$\kappa=0.8$）でNRT等価一次変位密度を得る
+2. **$n_{\mathrm{NRT}} = \mathrm{DDD} \rho \kappa/(2E_d)$**（$\kappa=0.8$）でNRT等価一次変位密度を得る
 3. 必要に応じて **総数 $N=nV$** と **dpa = $n/N_{\mathrm{atoms}}$** に換算する  
-4. フラックスを使えば **$G_{\mathrm{NRT}}=\dot{\Phi}\,\mathrm{NIEL}\,\rho\kappa/(2E_d)$** として一次変位生成率を得る  
+4. フラックスを使えば **$G_{\mathrm{NRT}}=\dot{\Phi} \mathrm{NIEL}\rho \kappa/(2E_d)$** として一次変位生成率を得る  
 5. 結果は **NRT一次損傷のsource term**であり、生存欠陥数・正味生成率・デバイス劣化そのものではない  
 
 上記の単位規約と式が、本公開資料の数値例・図の根拠です。
